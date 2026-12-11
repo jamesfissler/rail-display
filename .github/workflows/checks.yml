@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        env:
+          # Match this repository's object format when checkout runs git init.
+          GIT_DEFAULT_HASH: sha256
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
